@@ -11,6 +11,10 @@ import { ICustomWorld } from "../../common/custom-world";
 import { Given, When } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 
+// Help Scout panel iframe: targeted by structure (dialog inside the beacon container), not by its title,
+// which has changed before and is shared with the "Ask Support" button iframe.
+const BEACON_PANEL_IFRAME = '#beacon-container [role="dialog"] iframe';
+
 /**
  * Executes the step to open the RUCSS beacon.
  */
@@ -25,7 +29,8 @@ Given('rucss beacon is opened', async function (this: ICustomWorld) {
     await this.page.locator('.hsds-beacon').waitFor({ state: 'attached' });
     await this.page.locator('a[data-beacon-article="6076083ff8c0ef2d98df1f97"]').click();
 
-    await this.page.waitForSelector('iframe[title="Help Scout Beacon - Live Chat, Contact Form, and Knowledge Base"]');
+    // The panel iframe lives inside the beacon dialog (the other "Customer support" iframe is the Ask Support button).
+    await this.page.locator(BEACON_PANEL_IFRAME).waitFor({ state: 'visible' });
 });
 
 /**
@@ -39,7 +44,7 @@ Given('rucss beacon is opened', async function (this: ICustomWorld) {
  * ```
  */
 When('I go through rucss beacon', async function (this: ICustomWorld) {
-	const iframe = this.page.frameLocator('iframe[title="Help Scout Beacon - Live Chat, Contact Form, and Knowledge Base"]');
+	const iframe = this.page.frameLocator(BEACON_PANEL_IFRAME);
 
 	// Wait for the iframe content to load
 	await iframe.locator('.InstantAnswerscss__WrapperUI-sc-v14wxf-0, .c-ArticleCard').first().waitFor();
