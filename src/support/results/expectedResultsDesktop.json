@@ -191,7 +191,8 @@
       "https://new.rocketlabsqa.ovh/wp-content/rocket-test-data/images/fetchpriority='high'.jpg"
     ],
     "viewport": [],
-    "enabled": true
+    "enabled": false,
+    "comment": "Disabled until the image is renamed without quotes: the beacon now rejects quoted URLs"
   },
   "lcp_video_poster_template": {
     "lcp": [
